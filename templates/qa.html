@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Q&A</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Ask a Question</h1>
+        <form method="POST">
+            <label for="question">Question:</label>
+            <input type="text" name="question" required>
+            <button type="submit">Ask</button>
+        </form>
+        {% if answer %}
+            <div class="answer">
+                <h2>Answer:</h2>
+                <p>{{ answer }}</p>
+            </div>
+        {% endif %}
+        <a href="{{ url_for('upload') }}">Upload More Files</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>

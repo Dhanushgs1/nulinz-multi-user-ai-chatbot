@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload File</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Upload File</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <label for="file">Select file (PDF, DOCX, TXT):</label>
+            <input type="file" name="file" accept=".pdf,.docx,.txt" required>
+            <button type="submit">Upload</button>
+        </form>
+        <a href="{{ url_for('qa') }}">Ask Questions</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>

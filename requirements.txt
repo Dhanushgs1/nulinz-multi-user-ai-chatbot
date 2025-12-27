@@ -1,0 +1,16 @@
+flask
+flask-login
+flask-sqlalchemy
+langchain
+langchain-community
+langchain-openai
+langchain-core
+langchain-text-splitters
+faiss-cpu
+python-dotenv
+werkzeug
+pypdf
+docx2txt
+tiktoken
+huggingface_hub
+sentence-transformers
